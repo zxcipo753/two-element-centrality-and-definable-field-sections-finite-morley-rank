@@ -1,0 +1,34 @@
+{
+  "title": "2-Element Centrality and Definable Field Sections in Groups of Finite Morley Rank",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "Let G be a connected group of finite Morley rank with no infinite elementary abelian 2-subgroup. A noncentral element of 2-power order yields a definable section F⁺ ⋊ P, where F is an infinite interpretable algebraically closed field of characteristic different from two and P is an infinite connected definable subgroup of its multiplicative group acting by scalars. Consequently, nilpotence of all Borel subgroups forces every 2-element to be central. An infinite simple group of finite Morley rank with nilpotent Borel subgroups has no involutions, as conjectured by Deloro and Wiscons. In a connected group of finite Morley rank and odd type, every product of two involutions centralizes a maximal 2-torus if and only if all involutions are central. The latter result addresses the case with involutions of the covering conjecture of Borovik and Burdges.",
+  "language": "eng",
+  "keywords": [
+    "finite Morley rank",
+    "involutions",
+    "Borel subgroups",
+    "interpretable fields",
+    "2-tori",
+    "Frobenius groups"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/two-element-centrality-and-definable-field-sections-finite-morley-rank",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

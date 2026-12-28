@@ -1,0 +1,1345 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[width=6.05in,height=8.85in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{
+  pdftitle={2-Element Centrality and Definable Field Sections in Groups of Finite Morley Rank},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Involutions, nilpotent Borel subgroups and products of involutions},
+  pdfkeywords={finite Morley rank, 2-torus, Borel subgroup, interpretable field}
+}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Stab}{Stab}
+\newcommand{\defh}{\mathrm{d}}
+\newcommand{\inv}{\mathrm{I}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\pru}{Pr\"ufer}
+\newcommand{\units}{^{\times}}
+\newcommand{\cs}[1]{C_{#1}^{\circ}}
+\newcommand{\ns}[1]{N_{#1}^{\circ}}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\minusone}{\setminus\{1\}}
+\newcommand{\fromto}{\longrightarrow}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.2em
+
+\title{2-Element Centrality and Definable Field Sections\\
+in Groups of Finite Morley Rank}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(G\) be a connected group of finite Morley rank with no infinite
+elementary abelian \(2\)-subgroup. We prove that a noncentral element of
+\(2\)-power order gives a definable section \(F^+\rtimes P\), where \(F\)
+is an infinite interpretable algebraically closed field of characteristic
+different from two and \(P\) is an infinite connected definable group of
+scalars. Thus nilpotence of the Borel subgroups forces every \(2\)-element
+to be central. In particular, an infinite simple group of finite Morley rank
+with nilpotent Borel subgroups has no involutions, as conjectured by Deloro
+and Wiscons. We also prove that in connected odd type every product of two
+involutions centralizes a maximal \(2\)-torus if and only if every involution
+is central. The proof uses a scalar action on the full centralizer of a
+product to control the fixed sets of involutory automorphisms.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A Borel subgroup of a group of finite Morley rank is a maximal connected
+definable solvable subgroup. Deloro and Wiscons proved that if the Borel
+subgroups are nilpotent and hereditarily conjugate, then the \(2\)-torsion
+is central, assuming connectedness and the absence of infinite elementary
+abelian \(2\)-subgroups \cite[Theorem B]{DW}. Hereditary conjugacy requires
+Borel conjugacy in every connected definable subgroup. We remove this
+requirement.
+
+\begin{mainthm}[Centrality]\label{thm:central}
+Let \(G\) be a connected group of finite Morley rank with no infinite
+elementary abelian \(2\)-subgroup. If all Borel subgroups of \(G\) are
+nilpotent, then every element of \(2\)-power order belongs to \(Z(G)\).
+\end{mainthm}
+
+The obstruction to nilpotence can be realized by scalar multiplication.
+A definable section is a quotient of a definable subgroup by a definable
+normal subgroup. We allow parameters and interpretable quotients throughout.
+
+\begin{mainthm}[Field section]\label{thm:field}
+Suppose \(G\) is connected of finite Morley rank, has no infinite elementary
+abelian \(2\)-subgroup and has a noncentral \(2\)-element. Then \(G\) has a
+definable section
+\[
+                         F^+\rtimes P
+\]
+where \(F\) is an infinite interpretable algebraically closed field of
+characteristic different from two and \(P\leq F\units\) is infinite,
+connected and definable, acting by multiplication. One can reach this
+section by passing to connected definable subgroups and taking definable
+central quotients. In particular \(G\) contains a connected definable
+solvable subgroup that is not nilpotent.
+\end{mainthm}
+
+Here \(F^+\) denotes the additive group. Definability of \(P\) refers to
+the ambient structure, which may induce more sets on \(F\) than the field
+operations alone. We do not require \(P=F\units\).
+
+Our second question concerns the products of involutions. Write
+\(\inv(G)=\{i\in G:i^2=1,\ i\ne1\}\). A \(2\)-torus is a divisible
+abelian \(2\)-group of finite \pru{} rank. A group has \emph{odd type}
+when the connected part of a Sylow \(2\)-subgroup is a nontrivial
+\(2\)-torus. In this case the connected parts are precisely the maximal
+\(2\)-tori. Consider the covering condition
+\begin{equation}\label{eq:cover}\tag{P}
+       \inv(G)\inv(G)\ \subseteq\!
+       \bigcup_{T\ \mathrm{maximal}\ 2\text{-}\mathrm{torus}} C_G(T).
+\end{equation}
+The choice of \(T\) may depend on the product.
+
+\begin{mainthm}[Covering]\label{thm:cover}
+Let \(G\) be a connected group of finite Morley rank and odd type.
+Then \eqref{eq:cover} holds if and only if every involution is central.
+\end{mainthm}
+
+Call distinct commuting involutions \emph{neighbors}. The following
+assertion is the geometric part of the proof. The \pru{} \(2\)-rank
+is the number of \pru{} factors in a maximal \(2\)-torus.
+
+\begin{mainthm}[Common neighbors]\label{thm:neighbors}
+Let \(G\) be connected of finite Morley rank and odd type, of \pru{}
+\(2\)-rank one. Suppose each involution belongs to a unique maximal
+\(2\)-torus. If some involution is noncentral, there are two distinct
+involutions with no third involution commuting with both.
+\end{mainthm}
+
+An element is \emph{strongly real} if it is inverted by an involution.
+Every product of two involutions is strongly real. Conversely, if
+\(x^i=x^{-1}\) with \(i\in\inv(G)\), then \(x=i(ix)\) and \((ix)^2=1\).
+The exception \(x=i\) already lies in a torus in connected odd type.
+
+\begin{maincor}[Simple groups]\label{cor:simple}
+Let \(G\) be an infinite abstractly simple group of finite Morley rank.
+\begin{enumerate}
+\item If all Borel subgroups of \(G\) are nilpotent, then \(G\) has no
+involutions.
+\item Every strongly real element of \(G\) belongs to \(\cs G(T)\) for
+some connected part \(T\) of a Sylow \(2\)-subgroup if and only if \(G\)
+has no involutions.
+\end{enumerate}
+\end{maincor}
+
+Part~1 answers the conjecture following Corollary~A.2 of
+\cite{DW}. That corollary assumes nilpotence of all proper connected
+definable subgroups. Compare also the minimal-rank setting of
+Corredor \cite{Corredor}. Part~2 treats the case with involutions of
+Borovik and Burdges \cite[Conjecture 1]{BB}. Without involutions the
+covering statement is vacuous. The assertion that there is no such
+infinite simple group still requires excluding the involution-free case.
+The Cherlin--Zilber conjecture remains open.
+
+\subsection*{Plan of the proofs}
+The two arguments share a normalizer calculation and a construction of
+scalars. For Theorem~\ref{thm:field} we minimize rank while retaining a
+noncentral \(2\)-element. The centralizers of distinct maximal \(2\)-tori
+then meet trivially. The Geometric Theorem of Deloro and Wiscons supplies
+a product outside their union. Its full centralizer admits a free action
+away from the identity, giving the field. This argument is independent
+of Theorem~\ref{thm:cover}.
+
+For Theorem~\ref{thm:cover} we descend only where covering can be
+preserved. In a least-rank counterexample, a noncentral involution and
+covering force \pru{} \(2\)-rank one, uniqueness of the maximal torus
+through each involution, and a common neighbor for every distinct pair.
+To prove Theorem~\ref{thm:neighbors} we keep the action of such a neighbor
+even when it lies outside the subgroup generated by two torus hulls.
+Its fixed points form a line. We prove that, for any two \emph{distinct}
+points of this line, both factors in every involution factorization of
+their product lie on the line. The key is pointwise fixation of the full
+centralizer of the product. Counting the images of a line under point
+reflections then gives a contradiction.
+
+\section{Tori, rank and inversion}\label{sec:tools}
+
+We write \(x^g=g^{-1}xg\), \([x,g]=x^{-1}x^g\), and \(\defh(X)\) for
+the definable hull of a set \(X\). For an abelian group \(D\), let
+\(D[n]=\{d\in D:d^n=1\}\). We use \(G^\circ\) for the definable connected
+component and \(\cs G(X)=C_G(X)^\circ\). In the proofs through
+\sect{sec:lines}, a torus means a \(2\)-torus.
+
+\subsection{Structural facts}
+We recall the finite Morley rank facts used below. See \cite{BN} for
+rank calculus, connected generation and Sylow theory. A definable
+subset is generic if it has full Morley rank in its ambient set.
+Connected groups have Morley degree one. In a degree-one set a finite
+intersection of generic definable subsets is generic. We use additivity
+of rank for definable maps with constant fiber rank. Such a surjection
+from a degree-one set has degree-one image, since the preimages of two
+disjoint sets of full rank would both have full rank.
+
+Definable subgroups satisfy the descending chain condition. Definable
+connected subgroups generate a definable connected subgroup, already
+generated by finitely many of them. When minimizing a group generated
+by tori we always generate by their \emph{definable hulls}. A torus need
+not itself be definable. Its hull is connected, since any divisible
+abelian subgroup is contained in every finite-index subgroup of a group
+containing it, by the action on the finite coset space. The hull is abelian
+by taking centralizers twice. This argument also gives abelianness of
+\(\defh(x)\) for a single element \(x\). In an abelian definable group
+without involutions, squaring is bijective by injectivity and the
+descending chain condition on its successive images.
+
+Sylow \(2\)-subgroups are conjugate and map onto Sylow \(2\)-subgroups
+under definable surjections. In the absence of infinite elementary
+abelian \(2\)-subgroups they are finite extensions of \(2\)-tori. This
+restriction passes to definable sections and finite extensions. In a
+connected group subject to it every \(2\)-element is toral by
+Burdges and Cherlin \cite{BC}. Maximal tori are conjugate. A finite
+\(2\)-group of definable automorphisms stabilizes a maximal torus.
+Indeed, take a Sylow \(2\)-subgroup of the semidirect product containing
+the operators. Its divisible part lies in the base and has full \pru{}
+rank by Sylow conjugacy and finite index.
+
+The hull of a \(2\)-torus \(T\) is a decent torus, that is, a divisible
+abelian group definably generated by its torsion. For divisibility,
+the image of every positive power map on the hull contains \(T\).
+We have \(C_G(T)=C_G(\defh(T))\), connected when \(G\) is connected
+by Alt{\i}nel and Burdges \cite[Theorem 1]{AB}. The connected component
+of the normalizer of the hull fixes pointwise each finite group
+\(\defh(T)[2^n]\), hence centralizes \(T\). Since normalizing \(T\)
+implies normalizing its hull, \(N_G(T)/C_G(T)\) is finite. For maximal
+\(T\) the normalizers agree, since \(T\) is all the \(2\)-primary
+torsion of its hull. In rank one the action is by signs since the torsion in
+the group of \(2\)-adic units is \(\{1,-1\}\). In any rank, every
+\(2\)-element in the centralizer of a maximal torus \(T\) lies in \(T\).
+Indeed, apply torality inside that centralizer and use centrality of
+\(T\) there.
+
+\subsection{A geometric input}
+A subgroup \(B\leq G\) is \emph{almost self-normalizing} if
+\([N_G(B):B]<\infty\). It has the \emph{trivial-intersection property}
+if distinct conjugates meet only at \(1\). For such a nontrivial
+definable subgroup with both properties,
+\[
+  \Omega_B=\bigcup_{g\in G}B^g,\qquad
+  \rk\Omega_B=\rk G-\rk N_G(B)+\rk B=\rk G.
+\]
+This counts the nonidentity elements in the disjoint punctured
+conjugates. The formula also applies to finite nontrivial \(B\).
+
+\begin{prop}[Geometric Theorem of Deloro and Wiscons {\cite[Theorem A]{DW}}]
+\label{prop:geom}
+Let \(G\) be connected of finite Morley rank with involutions and no
+infinite elementary abelian \(2\)-subgroup. If \(B<G\) is definable,
+connected, almost self-normalizing and has the trivial-intersection
+property, some strongly real element lies outside \(\Omega_B\).
+\end{prop}
+
+\subsection{Inverting the full group}
+The distinction between a centralizer and its connected component will
+matter in both proofs.
+
+\begin{lemma}\label{lem:inversion}
+Let \(\delta\) be a definable automorphism of a group \(A\) of finite
+Morley rank with \(\delta^2=1\).
+\begin{enumerate}
+\item If \(A\) is connected and \(C_A(\delta)\) is finite, then \(A\)
+is abelian and \(\delta\) acts by inversion.
+\item If \(C_A(\delta)=1\), the same conclusion holds without
+connectedness, and \(A\) has unique square roots.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The fibers of \(a\mapsto a^{-1}a^\delta\) are cosets of the fixed
+group. For part~1 its image is generic and consists of inverted
+elements. Fix \(h\in A\). For generic \(a\), both \(a\) and \(ha\) are
+inverted, whence \(a^{-1}h^{-1}a=h^\delta\). Thus \(C_A(h)\) has full
+rank, so equals \(A\). In this abelian group the inverted elements
+form a generic subgroup, hence the whole group.
+
+For part~2, inversion holds on \(A^\circ\) by part~1. This component
+has no involutions and admits unique halving. If \(h^\delta=hc\) with
+\(c\in A^\circ\), then \(h\sqrt c\) is fixed. Hence the induced action
+on \(A/A^\circ\) has trivial fixed group. On this finite quotient the
+difference map is bijective, so the quotient is inverted, abelian and
+of odd order. On \(A^\circ\) conjugation by \(h\) agrees with conjugation
+by \(h^\delta\), since inversion commutes with every automorphism of
+an abelian group. The two actions are also inverse because
+\(hh^\delta\in A^\circ\). They factor through the odd-order quotient
+and must be trivial. Now \(hh^\delta\) commutes with \(h\), so it is
+fixed by \(\delta\) and equals \(1\). Inversion on all of \(A\) implies
+abelianness, and the trivial fixed group excludes involutions.
+\end{proof}
+
+
+\section{From a centralizer to scalars}\label{sec:scalars}
+
+We isolate a normalizer argument used twice below. In the Frobenius
+case its index calculation is that of Clausen and Tent
+\cite[Lemma 6.15 in the preprint]{CT}.
+
+\begin{lemma}\label{lem:abelian}
+Every infinite definable group of finite Morley rank has an infinite
+connected definable abelian subgroup.
+\end{lemma}
+
+\begin{proof}
+Take a connected definable subgroup \(Y\) of least positive rank.
+If \(Z(Y)\) is infinite, take its connected component. Otherwise
+\(C_Y(y)\) is finite for each noncentral \(y\), by minimality applied to
+its connected component. All noncentral conjugacy classes are generic,
+so there is just one. No element has infinite order, since it would
+centralize its own powers. In \(Y/Z(Y)\) all nonidentity elements are
+conjugate and thus have the same prime order \(p\), by taking powers.
+For \(p=2\) this makes the quotient abelian, which is impossible for
+an infinite group with a single nonidentity conjugacy class. For odd
+\(p\), conjugating a nonidentity element to its inverse would induce
+an automorphism of order two by an element of order \(p\).
+\end{proof}
+
+\begin{lemma}[Normalizer and free action]\label{lem:normal}
+Let \(D\) be connected of finite Morley rank, and let \(\Omega\subseteq D\)
+be a generic definable conjugation-invariant set. Suppose \(x\ne1\)
+is inverted by an involution \(i\), and put \(A=C_D(x)\). Assume that
+\(A\) is abelian, is inverted by \(i\), has no involutions, and satisfies
+\begin{equation}\label{eq:uniform}
+ A\cap\Omega\subseteq\{1\}, \qquad C_D(u)=A\quad (u\in A\minusone).
+\end{equation}
+Then
+\[
+       N_D(A)=A\rtimes N_{C_D(i)}(A).
+\]
+The complement is infinite and acts freely on \(A\minusone\).
+Moreover \(A\) is connected and infinite.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:uniform} distinct conjugates of \(A\) intersect trivially.
+If \(A\) had finite index in \(N_D(A)\), the union of its punctured
+conjugates would be generic and disjoint from \(\Omega\), contradicting
+degree one. Thus \(N_D(A)/A\) is infinite. Since \(C_D(A)=A\), this
+also rules out finite \(A\).
+
+The inverters of \(x\) form \(iA\). They invert all of \(A\), and every
+inverter of \(A\) inverts \(x\), so \(N_D(A)\) preserves this coset.
+Conjugation by \(a\in A\) sends \(i\) to \(ia^2\). Unique halving makes
+this action regular, giving the asserted splitting. A complement
+element fixing \(u\ne1\) in \(A\) belongs to \(A\) by
+\eqref{eq:uniform}, hence is trivial.
+
+Let \(P\) be an infinite connected definable abelian subgroup of the
+complement, using Lemma~\ref{lem:abelian}. For \(b\in P\minusone\)
+the difference homomorphism
+\[
+              A\fromto A,\qquad a\longmapsto a^{-1}a^b
+\]
+is injective. Its restriction to \(A^\circ\) is onto \(A^\circ\)
+by rank. Since \(P\) acts trivially on the finite group \(A/A^\circ\),
+the image of all of \(A\) lies in \(A^\circ\). Injectivity now gives
+\(A=A^\circ\).
+\end{proof}
+
+\begin{lemma}[Evaluation of scalars]\label{lem:field}
+Suppose an infinite connected definable abelian group \(P\) acts
+definably on a nontrivial connected definable abelian group \(A\) of
+finite Morley rank without involutions, freely off zero. Let \(U\) be
+minimal among nonzero connected definable \(P\)-invariant subgroups.
+The ring of endomorphisms of \(U\) generated by \(P\) is an infinite
+interpretable algebraically closed field \(F\) of characteristic
+different from two. For each \(u\in U\setminus\{0\}\), evaluation at
+\(u\) identifies \(F^+\) with \(U\), and \(P\) embeds definably into
+\(F\units\).
+\end{lemma}
+
+\begin{proof}
+We give the scalar construction in order to keep track of the action
+of further automorphisms. Write \(A\) additively. A finite \(P\)-invariant
+subgroup is fixed pointwise by connectedness of \(P\), hence is zero.
+Every nonzero member of the commutative ring generated by \(P\) has
+connected nonzero image, necessarily \(U\). Its kernel is finite by
+rank, hence zero. Evaluation at \(u\) is therefore injective.
+
+For surjectivity with a uniform bound on the number of summands set
+\(Y=Pu-Pu\). The sumsets \(nY\) increase and their ranks stabilize.
+Take \(V=nY\) such that \(\rk V=\rk(V+V)=r\). The translates \(V+v\)
+with \(v\in V\) all lie in \(V+V\). Finite Morley degree gives only
+finitely many distinct sets modulo subsets of rank less than \(r\)
+there. Since \(V\) is infinite, differences of translation parameters
+give infinitely many members of the definable subgroup
+\[
+     D=\{t\in U:\rk((V+t)\mathbin{\triangle}V)<r\}.
+\]
+It is \(P\)-invariant, so \(D^\circ=U\). Count the pairs \((z,t)\)
+with \(z,z-t\in V\). Projection to \(t\) gives rank \(\rk U+r\),
+while the coordinates \((z,z-t)\) give \(2r\). Thus \(V\) is generic
+in \(U\), and \(V-V=U\).
+
+It follows that every value is represented by a sum of at most \(2n\)
+differences of members of \(P\) evaluated at \(u\). With this bound,
+evaluation transports addition and composition definably to \(U\).
+For a nonzero operator \(a\), choose \(b\) with \(b(u)=a^{-1}(u)\).
+Then \(ab=1\) by injectivity of evaluation. We have obtained a field
+with \(U\) as a one-dimensional vector space. Its characteristic is
+different from two since \(U\) has no involutions. Macintyre's theorem
+\cite{Mac} gives algebraic closedness. Freeness makes the scalar
+representation of \(P\) faithful.
+\end{proof}
+
+\section{Noncentral 2-elements and nilpotent Borels}\label{sec:central}
+
+\subsection{A centerless section}
+Assume the hypotheses of Theorem~\ref{thm:field}. Among the groups
+obtained from \(G\) by finitely many passages to connected definable
+subgroups and quotients by definable central subgroups, choose \(H\) of
+least rank with a noncentral \(2\)-element. The reduction to the centerless
+case and the intersection calculation below adapt Claims~1 and~2 in
+the proof of \cite[Theorem B]{DW}.
+
+If \(x\) has order \(2^e\) and \(xZ(H)\) is central, then
+\(h\mapsto[x,h]\) is a homomorphism from \(H\) into \(Z(H)[2^e]\).
+This group is finite, since \(Z(H)[2]\) is finite and one can iterate
+squaring. Connectedness forces \(x\) to be central. Thus passing to
+\(H/Z(H)\) preserves a noncentral \(2\)-element, so minimality makes
+\(Z(H)\) finite. The quotient by this finite center is centerless,
+by the same commutator homomorphism for any element central modulo
+the center. Replace \(H\) by this quotient.
+
+Every \(2\)-element of a proper connected definable subgroup of \(H\)
+is central \emph{in that subgroup}. Let \(T\) be a maximal torus.
+It is nontrivial by torality. The group \(B=C_H(T)\) is connected
+and proper. Since \(T\) is its unique maximal torus,
+\(N_H(B)=N_H(T)\) and \([N_H(B):B]\) is finite. If \(T'\) is another
+maximal torus, then
+\begin{equation}\label{eq:ti}
+        T'\ne T\quad\Longrightarrow\quad C_H(T)\cap C_H(T')=1 .
+\end{equation}
+In fact, a nonidentity \(z\) in the intersection would give a proper
+connected subgroup \(\cs H(z)\) containing both tori by divisibility.
+Minimality would make both central there, forcing equality.
+
+\begin{lemma}\label{lem:norm}
+Every involution \(a\) of \(H\) belongs to a unique maximal torus \(T_a\).
+The group \(C_H(a)\) normalizes \(T_a\) and induces a finite \(2\)-group
+on it. An involution normalizing any maximal torus \(T\) either belongs
+to \(T\) or inverts \(T\).
+\end{lemma}
+
+\begin{proof}
+All maximal tori through \(a\) are contained and central in the proper
+connected subgroup \(\cs H(a)\). This gives uniqueness and the normalizer
+inclusion. An element \(h\in N_H(T)\) acting nontrivially on \(T\)
+cannot centralize a nontrivial subtorus \(V\). Otherwise \(h\) and \(T\)
+belong to the proper connected group \(C_H(V)\), in which \(T\) is
+central. If \(h\) is an involution, the image of \(t\mapsto tt^h\)
+is divisible and fixed pointwise by \(h\). If \(h\) acts nontrivially
+on \(T\), this image is trivial and \(h\) inverts \(T\). Otherwise
+\(h\) belongs to \(T\)
+by torality in \(C_H(T)\). Either action fixes \(T[2]\) pointwise.
+
+Suppose an element \(\gamma\ne1\) of odd order \(e\) occurs in the
+finite action of \(C_H(a)\) on \(T_a\). The norm
+\[
+        t\longmapsto t\,\gamma(t)\cdots\gamma^{e-1}(t)
+\]
+has divisible image fixed by \(\gamma\). Its value at \(a\) is \(a\).
+This contradicts the preceding subtorus argument. Cauchy's theorem
+gives the assertion for the action of \(C_H(a)\). This conclusion
+concerns the stabilizer of \(a\) in the normalizer.
+\end{proof}
+
+\subsection{A product outside the torus centralizers}
+By \eqref{eq:ti}, \(\Omega=\Omega_B\) is generic. The connected group
+\(H\) has involutions and no infinite elementary abelian \(2\)-subgroup.
+The subgroup \(B\) is proper, definable, connected, almost self-normalizing
+and has trivial intersections with its distinct conjugates. Hence
+Proposition~\ref{prop:geom} gives a strongly real \(x\notin\Omega\).
+Every involution lies in \(\Omega\) by torality. Consequently
+\(x=ij\) for distinct noncommuting involutions \(i,j\).
+
+\begin{lemma}\label{lem:joint}
+For every \(i,j\in\inv(H)\) with \(ij\notin\Omega\) one has
+\(C_H(i,j)=1\). Moreover, if \(A=C_H(ij)\), then \(A\) is abelian
+without involutions, inverted by \(i\) and \(j\), and satisfies
+\eqref{eq:uniform} with \(D=H\).
+\end{lemma}
+
+\begin{proof}
+Since \(T_i\ne T_j\), the joint centralizer embeds by \eqref{eq:ti}
+into the product of its two actions on \(T_i\) and \(T_j\). These are
+finite \(2\)-groups by Lemma~\ref{lem:norm}. A nontrivial joint
+centralizer would contain an involution \(a\). Then \(i,j\) normalize
+\(T_a\). If either belongs to \(T_a\), the other centralizes it, since
+both actions fix \(T_a[2]\). If both invert \(T_a\), then \(ij\)
+centralizes it. Both cases are impossible.
+
+Now \(i\) normalizes \(A\) and \(C_A(i)=C_H(i,j)=1\).
+Lemma~\ref{lem:inversion} applies to all of \(A\). Also \(j=ix\)
+inverts \(A\). If \(1\ne u\in A\cap\Omega\), then \(i,j\) normalize
+the unique conjugate of \(B\) containing \(u\), since they invert \(u\).
+They normalize its unique maximal torus, and the same two cases again
+give a contradiction. Thus every \(u\in A\minusone\) is itself an
+uncovered product \(i(iu)\). The first assertion gives \(C_H(i,u)=1\),
+so \(C_H(u)\) is abelian by Lemma~\ref{lem:inversion}. It contains \(A\)
+and hence centralizes \(x\), proving \(C_H(u)=A\).
+\end{proof}
+
+\subsection{Construction and lifting}
+\begin{proof}[Proof of Theorems~\ref{thm:field} and~\ref{thm:central}]
+By Lemmas~\ref{lem:joint} and~\ref{lem:normal}, \(A\) is infinite
+connected abelian, and \(N_{C_H(i)}(A)\) is infinite and acts freely
+on \(A\minusone\). Take an infinite connected definable abelian
+subgroup \(P\) of this normalizer by Lemma~\ref{lem:abelian}. Choose
+a minimal nonzero connected definable \(P\)-invariant subgroup \(U\)
+of \(A\). By Lemma~\ref{lem:field},
+\[
+                U\rtimes P \simeq F^+\rtimes P
+\]
+inside the section \(H\), identifying \(P\) with its image in
+\(F\units\). The group is connected and solvable. For every
+\(1\ne b\in P\), multiplication by the nonzero difference of its scalar
+and \(1\) gives \([U,b]=U\), so this group cannot be nilpotent.
+
+Reverse the descent. For an inclusion, keep the subgroup. For a central
+quotient, take the connected component of the inverse image. Centrality
+of the kernel gives solvability. The component maps onto the connected
+subgroup downstairs because its image has finite index. It cannot be
+nilpotent since its image is not. This proves Theorem~\ref{thm:field}.
+Every connected definable solvable subgroup lies in a Borel subgroup
+by maximizing rank, which proves Theorem~\ref{thm:central}.
+\end{proof}
+
+If \(H\) is nonsolvable, \(P\) has no involutions. Indeed, an
+involutory scalar acts by inversion on \(U\) and is noncentral in
+\(U\rtimes P\), forcing \(H=U\rtimes P\) by minimality. In particular
+\(P<F\units\) in the nonsolvable case. If no infinite interpretable
+algebraically closed field in the structure admits an infinite proper
+definable multiplicative subgroup, then \(P=F\units\). The same
+involution argument gives \(H=F^+\rtimes F\units\).
+
+\subsection{A short deduction of centrality}\label{sec:short}
+For Theorem~\ref{thm:central} alone, the connected-centralizer result
+of Alt{\i}nel, Corredor and Deloro suffices. We give the deduction
+to separate their input from the free action used above. Retain the
+descent through \eqref{eq:ti} and the choice of \(x\) by
+Proposition~\ref{prop:geom}. The pair \(B<H\) satisfies the hypotheses
+of the Key Lemma in \cite[\S2]{ACD}, since it is a connected definable
+quasi-Frobenius pair, \(H\) has involutions and no infinite elementary
+abelian \(2\)-subgroup, and \(x\notin\Omega\) is inverted by an involution.
+
+Put \(A_0=\cs H(x)\). It is nontrivial, since otherwise the conjugacy
+class of \(x\) would be generic and disjoint from \(\Omega\). The Key
+Lemma makes \(A_0\) abelian, disjoint from \(\Omega\) off \(1\), with
+\(\cs H(u)=A_0\) for \(1\ne u\in A_0\). Its distinct conjugates thus
+meet trivially, and their union cannot be generic. As observed in
+\cite[\S2]{ACD}, this yields \(\ns H(A_0)>A_0\).
+
+Take the preimage of an infinite connected definable abelian subgroup
+of \(\ns H(A_0)/A_0\), using Lemma~\ref{lem:abelian}. This is a
+connected solvable subgroup strictly containing \(A_0\). If it were
+nilpotent, its center would meet the nontrivial normal subgroup
+\(A_0\) in some \(u\ne1\). The preimage would lie in \(\cs H(u)=A_0\),
+a contradiction. Lifting as above finishes the shorter proof.
+
+
+\section{Descent under the covering hypothesis}\label{sec:descent}
+
+Central involutions plainly imply \eqref{eq:cover}. For the converse
+choose a connected odd-type counterexample \(G\) of least Morley rank.
+In particular \(G\) has a noncentral involution. We first reduce to
+\pru{} \(2\)-rank one, then show that the torus through each involution
+is unique.
+
+\subsection{Passing to centralizers and quotients}
+For a nontrivial torus \(U\), the group \(C_G(U)\) is connected, contains
+a maximal torus of \(G\) and inherits \eqref{eq:cover}. Indeed if \(x\)
+is a product of two involutions of \(C_G(U)\), then \(\cs G(x)\)
+contains both \(U\) and a covering torus for \(x\), by divisibility.
+Extend \(U\) to a maximal torus \emph{inside} \(\cs G(x)\). It has full
+\pru{} rank by conjugacy there, and lies in \(C_G(U)\).
+
+There is no nontrivial central torus. Otherwise let \(D\) be its
+definable hull. This is connected and central, with \(D[2]\) finite,
+so squaring on \(D\) is onto. An involution modulo \(D\) has a lift
+\(g\) with \(g^2\in D\). Multiplying \(g\) by a square root of \(g^{-2}\)
+in \(D\) gives an involution lift. Hence \eqref{eq:cover} descends by
+Sylow images. A noncentral involution \(i\) stays noncentral since,
+if \(iD\) were central, \(g\mapsto[i,g]\) would be a homomorphism
+into the finite group \(D[2]\). The quotient has involutions and no
+infinite elementary abelian \(2\)-subgroup, so is of odd type by
+torality. Since \(\rk D>0\), this contradicts minimality.
+
+\begin{lemma}\label{lem:sign}
+Let \(h\) be an involution normalizing a maximal torus \(T\). Then
+\(h\in T\) or \(h\) inverts \(T\). In the latter case \(h\) cannot
+share a torus with any \(a\in T[2]\minusone\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(h\) acts nontrivially on \(T\). If it centralizes a nontrivial
+subtorus \(U\), then \(C_G(U)\) is proper, contains \(T\) and \(h\),
+and inherits covering. Since \(h\) is noncentral there, this contradicts
+minimality. The divisible image of \(t\mapsto tt^h\) is fixed pointwise
+by \(h\), so is trivial. The other case follows from \(2\)-elements of
+\(C_G(T)\) lying in \(T\). Both actions fix \(T[2]\) pointwise.
+
+Suppose \(h\) inverts \(T\) and choose \(u\in T\) with \(u^2=a\).
+Then \(v=uh\) is an involution fixing \(a\) and interchanging \(h,ah\)
+by conjugation. If \(h,a\) share a torus, extend it to a maximal one.
+Then \(\cs G(h,a)\) has full \pru{} rank. Its maximal tori all contain
+\(h,a\), by conjugacy and centrality there. Choose one normalized by \(v\).
+The first assertion forces \(v\) to fix its elements of order two,
+contrary to \(h^v=ah\).
+\end{proof}
+
+\subsection{Common neighbors and the rank}
+Let \(h,j\) be noncommuting involutions and \(x=hj\). A maximal torus
+of \(\cs G(x)\) normalized by \(h\) has full \pru{} rank by covering.
+Since \(h\) inverts \(x\) and \(x^2\ne1\), it cannot belong to this
+torus and must invert it. Its nonidentity elements killed by two
+provide common neighbors of \(h,j\).
+
+More generally, given \emph{any} common neighbor \(a\), choose a maximal
+torus \(T\) of \(\cs G(x)\) normalized by \(\langle h,a\rangle\).
+Again \(h\) inverts \(T\). If \(a\) also inverted \(T\), then the
+involution \(ha\) would centralize \(T\), hence belong to \(T\), even
+though it inverts \(x\). Thus \(a\in T[2]\). Lemma~\ref{lem:sign} shows
+that \(a\) cannot share a torus with \(h\), or symmetrically with \(j\).
+
+Fix a maximal torus \(T\) and write \(E=T[2]\). We deduce two useful
+facts for \(1\ne a\in E\).
+\begin{enumerate}
+\item An involution commuting with \(a\) commutes with all of \(E\).
+Otherwise it and a member of \(E\) would be noncommuting involutions
+with a common neighbor \(a\) sharing a torus with the latter.
+\item \(\inv(\cs G(a))\cup\{1\}=E\). Each involution of \(\cs G(a)\)
+shares a torus with \(a\) by torality and conjugacy there. Two such
+involutions cannot fail to commute, by the preceding exclusion.
+Consequently these involutions together with \(1\) form a finite
+elementary abelian group, central by connectedness. They all belong
+to \(T\) since they centralize it.
+\end{enumerate}
+In particular, two groups of the form \(T[2]\) that meet nontrivially
+are equal.
+
+Noncommuting \(h,j\) exist, since otherwise the involutions would
+generate a finite normal subgroup and so be central. Take \(T\) in
+\(\cs G(hj)\) inverted by \(h\), and write \(F=T_h[2]\) for a maximal
+torus \(T_h\) through \(h\), with no uniqueness yet understood.
+The groups \(E=T[2]\) and \(F\) are distinct since \(h\notin T\).
+They commute elementwise. Indeed \(h\) commutes with \(E\), so each
+nonidentity member of \(E\) commutes with all of \(F\) by part~1.
+Choose an \(F\)-invariant maximal torus of \(\cs G(E)\). It has full
+rank and contains \(E\) by conjugacy. Its subgroup killed by two is
+exactly \(E\), so every nonidentity member of \(F\) must invert it.
+Two distinct nonidentity elements and their product cannot all invert
+it. Thus \(|F|=2\), proving that \(G\) has \pru{} \(2\)-rank one.
+
+\subsection{Uniqueness through an involution}\label{sec:unique}
+
+\begin{prop}\label{prop:unique}
+Suppose \(G\) is connected of finite Morley rank and odd type, has
+\pru{} \(2\)-rank one and has a noncentral involution. Under
+\eqref{eq:cover}, every distinct pair of involutions has a common
+neighbor, and every involution belongs to a unique maximal torus.
+\end{prop}
+
+\begin{proof}
+All involutions are conjugate by torality and rank one. For a
+noncommuting pair the invariant-torus argument above gives a common
+neighbor, using only covering and the rank-one sign action. For a
+commuting pair take its product. Since some involution is noncentral,
+there are at least two, so each has a neighbor.
+
+Fix \(i\in\inv(G)\) and let \(B=\cs G(i)\). The only involution of
+\(B\) is \(i\), since its maximal tori are conjugate and \(i\) is
+central there. Every neighbor of \(i\) is outside \(B\). For such a
+neighbor \(w\), take a \(w\)-invariant maximal torus \(T\) of \(B\).
+Then \(w\) inverts \(T\). A Sylow \(2\)-subgroup of \(G\) containing
+\(T\rtimes\langle w\rangle\) normalizes \(T\), has action kernel \(T\)
+and acts by signs. Thus it equals \(T\rtimes\langle w\rangle\) and
+every element outside its torus is an involution. A Sylow subgroup
+of \(B\) containing \(T\) lies in such an ambient Sylow subgroup and
+has no outside involution. Hence \(T\) is Sylow in \(B\).
+
+For any neighbor \(v\) of \(i\) and \(y\in B\) inverted by \(v\), we
+claim that \(y\) centralizes a maximal torus of \(B\). Both
+\[
+                   y=v(vy),\qquad iy=(iv)(vy)
+\]
+are products of involutions since \(v\notin B\). If \(\defh(y)\)
+contains an involution it is \(i\), so a covering torus for \(y\)
+centralizes \(i\) and lies in \(B\) by divisibility. Otherwise
+squaring is bijective on \(\defh(y)\) and
+\(\defh(y^2)=\defh(y)\). Indeed the squaring image of the hull is
+the hull of the square, by taking the inverse image of the latter
+inside \(\defh(y)\). Now \((iy)^2=y^2\), so \(\defh(iy)\) contains
+\(y\) and \(i\). A covering torus for \(iy\) works.
+
+Put \(T_n=T[2^n]\). We prove \(T_n\leq Z(B)\) by induction, starting
+with \(T_1=\langle i\rangle\). Suppose this holds and set \(H=B/T_n\).
+Its Sylow \(2\)-subgroups are tori, so no two distinct involutions
+of \(H\) commute. For \(v=w\) or \(v=tw\), \(t\in T\), conjugation
+by \(v\) induces an automorphism of \(H\). Given \(p\in\inv(H)\), take
+\emph{any} lift \(a\in B\). The difference \(a^{-1}a^v\) is inverted
+by \(v\), hence centralizes a maximal torus of \(B\). Thus
+\(pp^v\) centralizes a maximal torus of \(H\). If \(p\ne p^v\),
+a \(p\)-invariant maximal torus of \(\cs H(pp^v)\) supplies a common
+neighbor, which is impossible. Only this particular product needs
+covering, and the lift \(a\) need not be an involution.
+
+Consequently \(w\) and every \(tw\) fix all involutions of \(H\).
+So does the image of \(T\). Its unique involution is therefore the
+only involution of \(H\). The preimage of the subgroup it generates
+is precisely \(T_{n+1}\), a finite normal subgroup of the connected
+group \(B\), hence central. This proves the induction. Now \(T\) is
+central in \(B\), and every maximal torus through \(i\) lies in \(B\),
+proving uniqueness.
+\end{proof}
+
+\begin{remark}
+The noncentrality assumption is necessary. In \(\SL_2(K)\) over an
+algebraically closed field of characteristic zero the only involution
+is \(-I\). Covering holds, but the \(2\)-primary torsion subgroups of
+distinct maximal algebraic tori are distinct maximal \(2\)-tori through
+\(-I\).
+\end{remark}
+
+The least-rank counterexample now satisfies the hypotheses of
+Theorem~\ref{thm:neighbors} and the opposite of its conclusion.
+It remains to prove that theorem.
+
+
+\section{The subgroup generated by two tori}\label{sec:pair}
+
+We start afresh with the hypotheses of Theorem~\ref{thm:neighbors}
+and suppose that every distinct pair of involutions has a common
+neighbor. For \(a\in\inv(G)\), let \(T_a\) be its unique maximal torus.
+Then
+\[
+          C_G(a)=N_G(T_a),\qquad \cs G(a)=C_G(T_a).
+\]
+Indeed the normalizer fixes the unique involution of \(T_a\), and its
+sign kernel is connected. Every neighbor of \(a\) inverts \(T_a\).
+There is a neighboring pair since there are at least two involutions
+and a common neighbor. Thus the ambient Sylow \(2\)-subgroups have
+the split form in the proof of Proposition~\ref{prop:unique}.
+
+A connected definable subgroup containing \(a\) contains \(T_a\) by
+torality and uniqueness. All its involutions are conjugate, since it
+has \pru{} \(2\)-rank one. If it contains two distinct involutions,
+its center therefore contains none.
+
+\subsection{Two minimal choices}
+Choose a connected definable subgroup \(L\) of least rank containing
+a neighboring pair. For any neighbors \(a,b\) in \(L\), the hulls
+of \(T_a,T_b\) generate \(L\) by minimality. Thus
+\[
+        \cs L(a)\cap\cs L(b)=Z(L),\qquad \cs L(a)=C_L(T_a).
+\]
+Every involution \(a\) of \(L\) has such a neighbor \(b\) in \(L\)
+by conjugacy. On \(\cs L(a)\), conjugation by \(b\) has connected
+fixed group contained in \(Z(L)\), by the intersection just proved.
+A fixed coset modulo \(Z(L)\) lifts to a fixed element, since a central
+difference \(y^{-1}y^b\) is both fixed and inverted by \(b\) and \(Z(L)\)
+has no involutions. The induced fixed group on \(\cs L(a)/Z(L)\) is
+finite. Lemma~\ref{lem:inversion} makes this quotient abelian.
+
+Now choose a connected definable \(R\leq L\) of least rank containing
+two distinct involutions. For \emph{any} distinct \(a,b\in\inv(R)\),
+\[
+           R=\langle\defh(T_a),\defh(T_b)\rangle .
+\]
+In particular an ambient common neighbor normalizes \(R\).
+Put \(Z=Z(R)\), \(S=R/Z\) and \(J=\inv(S)\). Squaring on \(Z\) is
+bijective. Each involution in \(S\) therefore has a unique involution
+lift, and an element fixing it fixes that lift. In particular commutation
+of involutions lifts. We use the same notation for points and their
+lifts, and for a torus and its injective image. Then
+\begin{equation}\label{eq:pair}
+ \cs S(a)\cap\cs S(b)=1\quad(a\ne b\text{ in }J),\qquad
+ \cs S(a)\ \text{is abelian}.
+\end{equation}
+Indeed, the preimage of \(\cs S(a)\) in \(R\) is \(C_R(T_a)\), since
+the latter is connected, contains \(Z\) and has finite index in
+\(C_R(a)\). The intersection upstairs is \(Z\) by generation. The
+commutators of \(C_R(T_a)\) lie in \(R\cap Z(L)\leq Z\).
+
+\subsection{The ambient action}
+Set \(K=N_G(R)/C_G(R)\). Its induced action on \(S\) is faithful.
+An element acting trivially on \(S\) sends each \(t\in T_a\) to \(tz\)
+with \(z\in Z\) of \(2\)-power order. Hence \(z=1\), and the generating
+tori and their hulls are fixed pointwise. It follows that \(S\)
+embeds as the inner subgroup of \(K\) and \(Z(S)=1\).
+
+For \(a\in J\) the stabilizer \(K_a\) acts by signs on \(T_a\).
+Write \(H_a\) for the kernel of that action. It is the image of
+\(N_G(R)\cap C_G(T_a)\). In this last group \(T_a\) is central and
+Sylow, since all \(2\)-elements of \(C_G(T_a)\) lie in \(T_a\).
+By the Sylow image theorem and conjugacy,
+\begin{equation}\label{eq:signkernel}
+        \text{every \(2\)-element of \(H_a\) lies in }
+        T_a\leq Z(H_a).
+\end{equation}
+We will use this for elements of order four.
+
+For distinct \(a,b\in J\) there is exactly one element of \(K\) fixing
+\(a,b\) and inverting \(T_a,T_b\). Existence follows from a common
+neighbor in \(G\) of the two lifts. Two such actions agree on both
+generating tori, hence agree on their hulls and on \(R\). Denote this
+involution of \(K\) by \(s(a,b)\).
+
+\begin{lemma}\label{lem:frob}
+The group \(R\) contains no neighboring pair. The action of \(S\) on
+\(J\) is transitive, with nontrivial connected abelian point stabilizers
+\(B_a=C_S(a)\) and trivial two-point stabilizers. The set \(J\) is
+infinite of degree one, and \(s(a,b)\notin S\) whenever \(a\ne b\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(R\) contains neighbors. Its Sylow \(2\)-subgroups are then
+split as above. All ordered neighboring pairs are conjugate in \(R\).
+Indeed, every four-group in a Sylow subgroup contains the involution
+of its torus, and the torus acts transitively on outside involutions
+by divisibility. In a four-group with involutions \(a,b,ab\), a square
+root of \(a\) in \(T_a\) fixes \(a\) and interchanges \(b,ab\). The
+analogous conjugation at \(b\) gives a second transposition. Together
+these realize all permutations of the three involutions.
+
+Given any element of \(N_G(R)\), adjust by \(R\) to fix an ordered
+neighboring pair. Conjugations by the two members of the pair correct
+the signs on the two tori independently. The resulting action fixes
+both generating tori pointwise, so \(K=S\). For any two distinct
+\(a,b\in J\), the element \(s(a,b)\) is then an involution of \(S\)
+different from \(a,b\) since it inverts their tori. Commutation lifts,
+so both \(a,b\) invert the torus of \(s(a,b)\). Hence \(ab\) centralizes
+that torus.
+
+But \(\cs S(a)\) is proper since \(S\) is centerless. It has a unique
+involution, so its normalizer lies in \(C_S(a)\), giving finite index.
+Its distinct conjugates meet trivially by \eqref{eq:pair}. Their union
+contains all products by the previous paragraph, as well as all
+involutions by conjugacy. This contradicts Proposition~\ref{prop:geom}
+in \(S\), which is connected with involutions and has no infinite
+elementary abelian \(2\)-subgroup.
+
+Thus \(R\) has no neighbors. If \(C_R(a)>C_R(T_a)\), the nontrivial
+sign in the quotient lifts to a \(2\)-element by Sylow images. It
+normalizes \(T_a\) and lies outside it, so is an involution by the
+ambient Sylow description. This gives a forbidden neighbor. Therefore
+\(C_R(a)=C_R(T_a)\) and \(B_a\) is connected. Now \eqref{eq:pair}
+gives abelianness and the two-point assertion. Transitivity follows
+from conjugacy. Since \(J\) has at least two points, connectedness
+of \(S\) makes it infinite. The orbit map has fibers of constant rank,
+so \(J\) has degree one. An inner \(s(a,b)\) would give a neighboring
+pair in \(S\), hence in \(R\), which is impossible.
+\end{proof}
+
+\section{Lines and the centralizer of a product}\label{sec:geometry}
+
+\subsection{Fixed sets and midpoints}
+For distinct \(a,b\in J\) put \(s=s(a,b)\). Define the \emph{line}
+through \(a,b\) to be the fixed set
+\[
+                       X_s=\{p\in J:p^s=p\}.
+\]
+At every \(p\in X_s\), the involution \(s\) inverts \(T_p\).
+Indeed the ambient neighbor representing \(s\) is outside \(R\), fixes
+the unique involution lift of \(p\), and so is a neighbor of that lift.
+Thus any two distinct points of \(X_s\) determine the same parameter
+\(s\). This gives a definable family of lines. For its parameters take
+the image in \(K\) of the involutions in \(N_G(R)\setminus R\) commuting
+with two distinct involutions of \(R\). This description avoids a
+uniform definability assumption on the abstract tori. The family is
+invariant under \(S\), and distinct lines meet in at most one point.
+
+For \(y,z\in J\) there is a unique \(p\in J\) such that \(y^p=z\).
+If \(y=z\), take \(p=y\) since there are no neighbors. Otherwise
+\(y,z\) invert \(\defh(yz)\), which contains no involution, as such
+an involution would centralize both points. The unique square root
+in this hull gives the \emph{midpoint}
+\[
+                         p=y\sqrt{yz}.
+\]
+Indeed \(p^2=1\), \(p\ne1\) since \(y\) does not centralize \(yz\),
+and \(pyp=z\). Two such interchangers differ by an element fixing
+both points and hence coincide.
+
+Write \(m=\rk J\). The midpoint of \(y\) and \(y^s\) is fixed by \(s\)
+by uniqueness. This defines a surjection \(J\to X_s\) fixing \(X_s\)
+pointwise. Its fiber at \(p\) is \(\Fix_J(ps)\), since \(y^p=y^s\).
+For \(q\in T_p\) with \(q^2=p\) we have \(s^q=ps\) because \(s\)
+inverts \(q\). Each fiber is therefore conjugate to \(X_s\), so
+\begin{equation}\label{eq:linerank}
+                 \rk X_s=f=m/2>0 .
+\end{equation}
+The line family has rank \(m\) and degree one. In fact the map from
+ordered distinct pairs of \(J\) to their lines has degree-one domain
+of rank \(2m\) and fibers of rank \(2f=m\).
+
+\subsection{The centralizer and its normalizer}
+Fix distinct \(i,j\in J\), put \(x=ij\) and \(A=C_S(x)\).
+A product of two distinct involutions fixes no point on \(J\), since
+\(p^{ij}=p\) implies \(p^i=p^j\), contradicting midpoint uniqueness.
+In particular \(C_S(i,x)=1\), as it fixes \(i\) and \(i^x\).
+By Lemma~\ref{lem:inversion}, all of \(A\) is abelian without involutions
+and inverted by \(i\).
+
+For \(1\ne u\in A\), the element \(iu\) is an involution different
+from \(i\). Apply the same argument to \(u=i(iu)\) to see that
+\(C_S(u)\) is abelian. It contains \(A\) and hence centralizes \(x\).
+Thus \(C_S(u)=A\). The group \(B_i=C_S(i)\) is self-normalizing since
+\(i\) is its unique involution, and its distinct conjugates meet
+trivially. Their union is generic and misses \(A\minusone\), whose
+elements fix no points. Lemma~\ref{lem:normal} gives
+\begin{equation}\label{eq:scalar}
+   A=A^\circ,\qquad N_S(A)=A\rtimes N_{B_i}(A),\qquad
+   P=\ns {B_i}(A)\ \text{infinite}.
+\end{equation}
+The group \(P\) is abelian by Lemma~\ref{lem:frob} and acts freely
+on \(A\minusone\).
+
+
+\subsection{A reflection centralizing a prescribed group}
+For \(1\ne u\in A\) set
+\[
+           \sigma_u=s(i,iu),\qquad
+           \Sigma=\{\sigma_u:u\in A\minusone\}.
+\]
+Each \(\sigma\in\Sigma\) fixes \(i\), inverts \(T_i\) and normalizes
+\(A\), since it fixes a nonidentity element whose centralizer is \(A\).
+It therefore normalizes \(P\) by \eqref{eq:scalar}. Exactly one member
+of \(\Sigma\) fixes any given \(1\ne u\in A\), by uniqueness of the line
+through \(i,iu\).
+
+\begin{lemma}\label{lem:eigen}
+Let \(C\) be an abelian subgroup of \(H_i\) normalizing \(A\) and
+centralizing \(P\). There exists \(\rho\in\Sigma\) centralizing both
+\(P\) and \(C\). The group \(C\) need not be definable.
+\end{lemma}
+
+\begin{proof}
+Write \(A\) additively. Apply Lemma~\ref{lem:field} to a minimal nonzero
+connected definable \(P\)-invariant subgroup \(U\leq A\). Let \(F\) be
+the resulting field. The subgroup \(W\) generated by the images of
+\(U\) under \(C\) is a finite direct sum of such images. Indeed, adjoin
+an image whenever it is not contained in the sum already chosen. Its
+intersection with that sum is definable and \(P\)-invariant. An infinite
+intersection contains the whole image by minimality, and a finite one
+is trivial by freeness and connectedness of \(P\). Thus each addition
+increases rank.
+
+The same ring of scalars generated by \(P\) acts on each copy, since
+the identifications commute with \(P\). Thus \(W\) is a nonzero
+finite-dimensional \(F\)-space and \(C\) acts by commuting \(F\)-linear
+transformations. Over the algebraically closed field \(F\) these have
+a common eigenline \(U_0\). To see this for an arbitrary family, pass
+to a proper eigenspace of a nonscalar member, invariant under all the
+others, and iterate until all restrictions are scalar. The line is
+definable with parameters and \(P\)-isomorphic to \(U\).
+
+Choose \(0\ne v\in U_0\) and let \(\rho=\sigma_v\), interpreting \(v\)
+as a nonidentity group element. Since \(\rho\) normalizes \(P\) and
+fixes \(v\), it preserves \(U_0\), which is generated by \(Pv\) by the
+evaluation construction. Conjugation by \(\rho\) on the ring generated
+by \(P\) induces a definable automorphism of \(F\) of order dividing
+two. Definability follows from the bounded expressions in the proof
+of Lemma~\ref{lem:field}. If the automorphism were nontrivial, \(F\)
+would have degree two over its fixed field. This fixed field would be
+infinite and interpretable, hence algebraically closed by \cite{Mac},
+a contradiction. Thus \(\rho\) centralizes \(P\) by faithfulness on
+\(U_0\), and fixes \(U_0\) pointwise.
+
+For \(c\in C\), return to multiplicative notation. Both \(\rho\) and
+\(\rho^c\) invert the tori at \(i\) and \(i(v^c)\). Indeed \(c\) fixes
+\(i\) and preserves \(U_0\), and \(\rho\) fixes \(v^c\). Uniqueness
+therefore gives \(\rho^c=\rho\).
+\end{proof}
+
+\subsection{Products of reflections}
+Put \(H=N_{H_i}(A)\). Members of \(\Sigma\) normalize \(H\) and \(P\).
+Products of two of them belong to \(H\) since their signs cancel.
+By \eqref{eq:signkernel}, every \(2\)-element of \(H\) is central in
+\(H\) and lies in \(T_i\).
+
+\begin{lemma}\label{lem:rotation}
+For \(\sigma\in\Sigma\) and \(c\in C_H(P)\), if \(c^\sigma=c^{-1}\)
+then \(c^2=1\).
+\end{lemma}
+
+\begin{proof}
+Choose, by unions of chains, a maximal abelian subgroup \(C\) of
+\(C_H(P)\) containing \(c\) on which \(\sigma\) acts by inversion.
+By Lemma~\ref{lem:eigen}, there is \(\rho\in\Sigma\) centralizing
+\(C\) and \(P\). The element \(h=\rho\sigma\) belongs to \(H\) and
+inverts \(C\). Consequently
+\[
+                  h^2=\rho\rho^\sigma
+\]
+centralizes \(C\). It centralizes \(P\) as well, because \(\sigma\)
+normalizes \(P\), and is inverted by \(\sigma\). Adjoining \(h^2\)
+to \(C\) thus preserves all its defining properties. Maximality gives
+\(h^2\in C\). But \(\rho\) centralizes \(C\) and inverts \(h\), forcing
+\(h^4=1\). Now \(h\) is central in \(H\), and its inversion of \(C\)
+implies that every member of \(C\) has square one.
+\end{proof}
+
+\begin{prop}[Pointwise fixation]\label{prop:pointwise}
+For any distinct \(i,j\in J\),
+\begin{equation}\label{eq:full}
+              s(i,j)\ \text{fixes }C_S(ij)\text{ pointwise}.
+\end{equation}
+If distinct \(i,j\) lie on \(X_s\), so do both factors in every expression
+\(ij=ab\) with \(a,b\in J\).
+\end{prop}
+
+\begin{proof}
+Use Lemma~\ref{lem:eigen} with \(C=1\) to choose \(\rho_0\in\Sigma\)
+centralizing \(P\). For any \(\sigma\in\Sigma\), the element
+\((\rho_0\sigma)^2\) centralizes \(P\) and is inverted by \(\sigma\).
+Lemma~\ref{lem:rotation} gives \((\rho_0\sigma)^4=1\). Therefore
+\[
+                     \rho_0\Sigma\subseteq T_i[4].
+\]
+The group on the right has order four. The connected group \(A\)
+is covered by the fixed subgroups of these at most four reflections
+in \(\Sigma\). One such subgroup has full rank and equals \(A\).
+Uniqueness of the reflection at each nonidentity element gives
+\(|\Sigma|=1\). Taking \(u=ij\) gives \eqref{eq:full}.
+
+If \(ij=ab=x\), then \(a\) inverts \(x\) and belongs to the coset
+\(iC_S(x)\) of inverters. Hence \(s=s(i,j)\) fixes \(a\) and also
+\(b=ax\). The distinctness of \(i,j\) is essential, since \(1=pp\)
+for every \(p\in J\).
+\end{proof}
+
+\section{Counting the reflected lines}\label{sec:lines}
+
+\begin{proof}[Proof of Theorem~\ref{thm:neighbors}]
+Continue under the common-neighbor assumption of \sect{sec:pair}.
+Fix \(X=X_s\). For each \(p\in X\), the pencil of lines through \(p\)
+has rank \(m-f=f\), by mapping \(J\setminus\{p\}\) to the pencil and
+using \eqref{eq:linerank}. Removing \(X\) leaves this rank unchanged.
+Every other line meeting \(X\) meets it exactly once. Thus the lines
+meeting \(X\) have rank \(f+f=m\). Since the line family has rank
+\(m\) and degree one, the family of lines disjoint from \(X\) has
+rank strictly less than \(m\).
+
+For \(p\in J\setminus X\), the line \(X^p\) is disjoint from \(X\).
+Equality would imply \(s^p=s\) by uniqueness of the parameter, so
+\(p\in X\). A unique point of intersection would be fixed by \(p\)
+and hence equal to \(p\), again impossible.
+
+We claim that \(p\mapsto X^p\) is injective on \(J\setminus X\).
+Suppose \(X^p=X^r\) for distinct \(p,r\) outside \(X\). Then
+\(s^p=s^r\), so \(s\) centralizes \(x=pr\). Both \(p\) and \(p^s\)
+invert \(x\), and \(pp^s\) centralizes \(x\). Their midpoint
+\[
+                        i=p\sqrt{pp^s}
+\]
+belongs to \(X\) and inverts \(x\), because the root lies in
+\(\defh(pp^s)\leq C_S(x)\). The element \(ix\) is a second involution
+fixed by \(s\). Indeed \(x\ne1\) and \(x\) is not an involution since
+\(p,r\) do not commute. Hence \(s=s(i,ix)\). By \eqref{eq:full} it
+fixes \(C_S(x)\) pointwise, in particular \(pp^s\). But \(s\) also
+inverts \(pp^s\), a product of distinct noncommuting involutions.
+This contradiction proves injectivity.
+
+Since \(J\setminus X\) has rank \(m\), this injection contradicts
+the strict rank bound for disjoint lines.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+The descent of \sect{sec:descent} reduces a least-rank counterexample
+to \pru{} \(2\)-rank one. It has a noncentral involution, so
+Proposition~\ref{prop:unique} gives uniqueness of maximal tori through
+involutions and a common neighbor for every distinct pair. This
+contradicts Theorem~\ref{thm:neighbors}. The reverse implication follows
+from centrality of all the products.
+\end{proof}
+
+
+\section{Simple groups and the scope of covering}\label{sec:simple}
+
+\subsection{The simple-group consequences}
+\begin{proof}[Proof of Corollary~\ref{cor:simple}]
+An infinite abstractly simple group of finite Morley rank is connected
+and centerless. If there is no infinite elementary abelian \(2\)-subgroup,
+Theorem~\ref{thm:central} proves part~1. If involutions exist in this
+case, \(G\) is of odd type by torality, or equivalently by the exclusion
+of involutions in connected degenerate type \cite{BBC} and Sylow theory.
+Theorem~\ref{thm:cover} supplies a product outside all maximal
+\(2\)-torus centralizers, which are connected. If there are no
+involutions, the statement about strongly real elements holds vacuously.
+
+Suppose instead that \(G\) contains an infinite elementary abelian
+\(2\)-subgroup. By the even and mixed type classification
+\cite{ABC}, we may identify \(G\) with a simple adjoint algebraic
+group over an algebraically closed field of characteristic two.
+We recall the relevant root subgroup facts from \cite{Hum}. A Sylow
+\(2\)-subgroup is a maximal unipotent subgroup \(U\). Indeed every
+\(2\)-element is unipotent, every subgroup consisting of unipotent
+elements is contained in a maximal unipotent subgroup, and \(U\) is a
+\(2\)-group. Its normalizer is an algebraic Borel subgroup \(B=UD\)
+with maximal algebraic torus \(D\).
+
+For clarity, take connected components in the given ambient structure.
+The connected part of \(U\) has finite index and is invariant under
+\(B\). Its intersection with each positive root group has finite index
+in that infinite group and is invariant under \(D\), which acts
+transitively on the nonidentity elements. Hence it contains all positive
+root groups, so it equals \(U\). The definable normalizer \(B\) has
+\(U\leq B^\circ\), and \(D\leq B^\circ\) by divisibility. On a simple
+root group \(U_\alpha\), a torus element \(d\) with \(\alpha(d)\ne1\)
+satisfies \([U_\alpha,d]=U_\alpha\). Thus \(B^\circ\) is a connected
+definable solvable subgroup that is not nilpotent, excluding the
+hypothesis of part~1.
+
+An element centralizing \(U\) lies in \(B\). Modulo the subgroup
+generated by the nonsimple positive root groups, its torus part acts
+trivially on every simple root group. All simple roots are therefore
+trivial on that torus part, so it is central and hence trivial in the
+adjoint group. Thus \(C_G(U)\) is unipotent. In a root copy of
+\(\SL_2\), a diagonal element of order three survives the central
+kernel of the root homomorphism. The coordinate interchange has order
+two in characteristic two and inverts that element. The latter is a
+product of two involutions outside all conjugates of \(C_G(U)\),
+proving part~2.
+\end{proof}
+
+For an infinite simple group of odd type, Theorem~\ref{thm:field}
+also applies in the pure group reduct with parameters. Rank remains
+finite, simplicity gives connectedness and the \(2\)-subgroup restriction
+persists. The field is therefore interpretable in the pure group.
+The action on a section does not imply faithful linearity of the group.
+
+\subsection{Why all pairs are required}\label{sec:pgl}
+Take \(G=\PGL_2(K)\) in an algebraically closed field of characteristic
+different from two. The involutions form one irreducible conjugacy class.
+Their connected centralizers are diagonal tori in suitable bases, so
+each involution lies on a unique maximal \(2\)-torus.
+
+Represent distinct involutions by traceless matrices \(A,B\) and put
+\(X=AB\). When \(\Delta=(\operatorname{tr}X)^2-4\det X\ne0\), the
+projective class of \(X\) is semisimple and centralizes a maximal
+\(2\)-torus. This open set is nonempty since the coordinate interchange
+projectively inverts nonscalar diagonal elements. On it,
+\(Y=X-\tfrac12\operatorname{tr}(X)I\) is traceless and invertible. The identity
+\(AB+BA=\operatorname{tr}(AB)I\) shows that conjugation by either
+\(A\) or \(B\) sends \(X\) to \(\operatorname{tr}(X)I-X\), and hence
+negates \(Y\). Its projective class is an involution distinct from both
+given involutions and commuting with each.
+
+Now let \(x\) be the translation \(z\mapsto z+1\) and \(i\) the
+involution \(z\mapsto -z\). Then \(x=i(ix)\). The centralizer of \(x\)
+fixes its unique fixed point \(\infty\), so consists of affine maps.
+Among these only translations commute with \(x\). Thus \(C_G(x)\)
+has no involutions. The pair \(i,ix\) has no common neighbor and its
+product is uncovered. Hence neither coverage nor existence of common
+neighbors on a generic set of pairs suffices.
+
+\appendix
+\section{Two cautions about permutation actions}\label{sec:charts}
+
+A scalar action on a section gives no prescribed permutation action
+of the original group. Two elementary calculations clarify which
+extra information an argument using coordinates would need.
+
+\subsection{Translations on a Grassmannian}\label{sec:grass}
+Let \(X,Y\) be vector spaces of dimensions \(r,s>0\) over an
+algebraically closed field \(K\) of characteristic zero. In the
+stabilizer of \(X\) in \(\PGL(X\oplus Y)\), the upper off-diagonal
+group \(U=\Hom(Y,X)\) acts by
+\[
+                     (x,y)\longmapsto(x+Ty,y).
+\]
+It is abelian and normal, and conjugation by the class of
+\(\operatorname{diag}(-I_r,I_s)\) inverts it. Its commutators with
+this involution exhaust \(U\) by divisibility. The Grassmannian of
+\(r\)-planes has dimension \(rs\), as does \(U\). For an \(r\)-plane
+\(W\) set \(D=\operatorname{pr}_Y(W)\), \(j=\dim D\) and \(L=W\cap X\).
+Then \(\dim L=r-j\), and
+\[
+ T\in\Stab_U(W)\ \Longleftrightarrow\ T(D)\subseteq L,\qquad
+ \dim\Stab_U(W)=rs-j^2,\qquad \dim(U\cdot W)=j^2 .
+\]
+Indeed restriction followed by reduction modulo \(L\) maps
+\(\Hom(Y,X)\) onto \(\Hom(D,X/L)\). If \(r\ne s\), every orbit has
+dimension at most \(\min(r,s)^2<rs\). The action is regular on
+complements of \(X\), which are graphs of maps \(Y\to X\) and have
+dimension \(s\). These give the regular chart of \(r\)-planes only
+when \(r=s\). For \(r=1,s=2\) the stabilizer at \([x:y:z]\), with
+\((y,z)\ne(0,0)\), is given by \(by+cz=0\) in the two parameters
+\(b,c\). The block diagonal group modulo scalars has dimension
+\(r^2+s^2-1\), exceeding \(rs\) by \((r-s)^2+rs-1\) except at \(r=s=1\).
+
+\subsection{Checking a relation on a generic chart}\label{sec:words}
+Suppose a group acts by definable permutations of a degree-one set
+\(\Omega\) of finite Morley rank. Suppose a generic chart \(V\) has
+coordinates in a definable commutative ring \(R\) with identity, identified with
+\(V\), and \(O=R\units\) is generic there. Fix \emph{one} definable
+ideal \(M\) with infinite residue field \(K=R/M\). Suppose translations
+and unit multiplications act as indicated on \(V\), and a swap \(w\)
+acts on \(O\) by a map whose reduction is inversion. The respective
+candidate matrices over \(K\) are
+\[
+ \begin{pmatrix}1&\bar t\\0&1\end{pmatrix},\qquad
+ \begin{pmatrix}\bar u&0\\0&1\end{pmatrix},\qquad
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Here \(t\in R,\ u\in R\units\), and we take the swap to be involutory.
+
+For a word in these permutations require that every intermediate point
+be in \(V\), and that the input to each swap be in \(O\). Each condition
+is the inverse image of a generic set under a prefix permutation.
+Each word imposes finitely many conditions, so their intersection is
+generic. On this domain reduction agrees with the matrix action at
+every step. Each residue fiber is a coset of \(M\) of smaller rank
+since the index is infinite. The domain therefore supplies at least
+three distinct residues. If the word is a relation, its matrix fixes
+these three points, hence is trivial in \(\PGL_2(K)\). The generic
+domain may depend on the word. This argument assumes the chart, the
+swap and a common residue field for the generators.
+
+\section{Finite examples}\label{sec:checks}
+The accompanying program \texttt{verify.py} enumerates finite examples
+of the identities and their limitations. The table gives the counts
+for \sect{sec:pgl} over prime fields. Both split and nonsplit
+involutions are included. For each ordered pair of distinct involutions
+the program tests for a common neighbor by projective commutation and
+independently tests the discriminant. The exceptions are exactly the
+nonidentity unipotent products.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{r@{\qquad}r@{\qquad}r@{\qquad}r@{\qquad}r}
+\hline
+\(p\)& Ordered pairs & Split & Nonsplit & Exceptions\\
+\hline
+3  & 72      & 12      & 36      & 24\\
+5  & 600     & 180     & 300     & 120\\
+7  & 2,352   & 840     & 1,176   & 336\\
+11 & 14,520  & 5,940   & 7,260   & 1,320\\
+13 & 28,392  & 12,012  & 14,196  & 2,184\\
+\hline
+Total & 45,936 & 18,984 & 22,968 & 3,984\\
+\hline
+\end{tabular}
+\end{center}
+In the same groups the translation centralizer, its normalizer and
+the scalar complement have orders \(p,p(p-1),p-1\), respectively.
+The program checks freeness on nonzero translations and surjectivity
+of their commutator maps for every nonidentity scalar. It also checks
+the odd-order norm on \((\mathbb Z/4\mathbb Z)^3\) and the role of
+order four in \eqref{eq:signkernel}. For example, a quaternion group
+acting on \(\F_5^2\) has a unique involution but six noncentral elements
+of order four. The six involutions in a suitable normalizing coset
+have fixed lines partitioning the nonzero vectors. Thus uniqueness
+of the involution alone would not justify the centrality step in
+Lemma~\ref{lem:rotation}.
+
+The calculations for Appendix~\ref{sec:charts} test the stabilizer
+and domain conditions directly. For \(r=1,s=2\) over \(\F_p\) the
+program enumerates all lines in \(\F_p^3\) and tests the upper block
+action on each. For \(p=3,5,7\), one point has stabilizer order
+\(p^2\) and the remaining \(p(p+1)\) points have stabilizer order \(p\).
+For \(r=s=2\) over \(\F_3\), the \(81\) complements of \(X\) have
+trivial stabilizer.
+
+For the chart calculation take translations by \(1,-1\), scalings
+by \(2,1/2\) and inversion on the projective line. Over each of
+\(\F_{11}\) and \(\F_{13}\) there are \(3{,}905\) nonempty words of
+length at most five in these five symbols. For each word the program
+constructs the allowable domain one prefix at a time, then compares
+the resulting permutation on that domain with the product of the
+matrices. Each swap excludes at most one more input, so at least
+three inputs remain. Exactly \(64\) words give the identity in each
+case. These computations concern finite examples. All arguments about
+rank, degree and connectedness are independent of them.
+
+\section*{Author contributions and AI disclosure}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{ABC}
+T.~Alt{\i}nel, A.~Borovik and G.~Cherlin,
+\emph{Simple Groups of Finite Morley Rank},
+Mathematical Surveys and Monographs \textbf{145},
+American Mathematical Society, Providence, RI, 2008.
+
+\bibitem{AB}
+T.~Alt{\i}nel and J.~Burdges,
+On analogies between algebraic groups and groups of finite Morley rank,
+\emph{J. Lond. Math. Soc.} (2) \textbf{78} (2008), 213--232.
+\href{https://doi.org/10.1112/jlms/jdn025}{doi:10.1112/jlms/jdn025}.
+
+\bibitem{ACD}
+T.~Alt{\i}nel, L.~J.~Corredor and A.~Deloro,
+On quasi-Frobenius pairs of finite Morley rank,
+\href{https://arxiv.org/abs/2305.00830}{arXiv:2305.00830} (2023).
+
+\bibitem{BB}
+A.~Borovik and J.~Burdges,
+Definably linear groups of finite Morley rank, preprint,
+\href{https://arxiv.org/abs/0801.3958v2}{arXiv:0801.3958v2} (2008).
+
+\bibitem{BBC}
+A.~Borovik, J.~Burdges and G.~Cherlin,
+Involutions in groups of finite Morley rank of degenerate type,
+\emph{Selecta Math.} (N.S.) \textbf{13} (2007), 1--22.
+
+\bibitem{BN}
+A.~Borovik and A.~Nesin, \emph{Groups of Finite Morley Rank},
+Oxford Logic Guides \textbf{26}, Clarendon Press, Oxford, 1994.
+
+\bibitem{BC}
+J.~Burdges and G.~Cherlin,
+Semisimple torsion in groups of finite Morley rank,
+\emph{J. Math. Log.} \textbf{9} (2009), 183--200.
+\href{https://arxiv.org/abs/0801.3953}{arXiv:0801.3953}.
+
+\bibitem{CT}
+T.~Clausen and K.~Tent,
+Mock hyperbolic reflection spaces and Frobenius groups of finite Morley rank,
+\emph{Model Theory} \textbf{2} (2023), 137--175.
+\href{https://doi.org/10.2140/mt.2023.2.137}{doi:10.2140/mt.2023.2.137}.
+Preprint \href{https://arxiv.org/abs/2104.10096}{arXiv:2104.10096}.
+
+\bibitem{Corredor}
+L.~J.~Corredor, Bad groups of finite Morley rank,
+\emph{J. Symbolic Logic} \textbf{54} (1989), 768--773.
+\href{https://doi.org/10.2307/2274740}{doi:10.2307/2274740}.
+
+\bibitem{DW}
+A.~Deloro and J.~Wiscons,
+The geometry of involutions in ranked groups with a TI-subgroup,
+\emph{Bull. Lond. Math. Soc.} \textbf{52} (2020), 411--428.
+\href{https://doi.org/10.1112/blms.12334}{doi:10.1112/blms.12334}.
+
+\bibitem{Hum}
+J.~E.~Humphreys, \emph{Linear Algebraic Groups},
+Graduate Texts in Mathematics \textbf{21}, Springer, New York, 1975.
+
+\bibitem{Mac}
+A.~Macintyre, On \(\omega_1\)-categorical theories of fields,
+\emph{Fund. Math.} \textbf{71} (1971), 1--25.
+
+\end{thebibliography}
+\end{document}

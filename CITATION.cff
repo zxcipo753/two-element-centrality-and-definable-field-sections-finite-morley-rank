@@ -1,0 +1,28 @@
+cff-version: "1.2.0"
+type: software
+message: "Please cite this version when using the verification program accompanying the preprint."
+title: "2-Element Centrality and Definable Field Sections in Groups of Finite Morley Rank"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/zxcipo753/two-element-centrality-and-definable-field-sections-finite-morley-rank"
+abstract: >-
+  The accompanying Python program checks finite examples of involution
+  centralizers, scalar actions and products of involutions. It enumerates
+  ordered pairs in projective linear groups, tests the odd-order norm on
+  finite torsion groups and computes stabilizers and word domains in
+  finite permutation actions.
+keywords:
+  - finite Morley rank
+  - involutions
+  - nilpotent Borel subgroups
+  - interpretable fields
+  - projective linear groups
+  - finite group enumeration
